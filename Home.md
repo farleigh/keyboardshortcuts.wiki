@@ -17,7 +17,7 @@ An action expression consists of a set of operations that will perform the actio
 * wait - Provides a facility to wait until a particular query resolves to an element or for a maximum period of time before giving up.  Currently, wait sleeps a period of time dictated by minWaitTime, polls the DOM for the element and sleeps again if the element is not found.  If the query does resolve to an element, wait invokes the remaining operations. This operation is in the form wait(query, maxWaitTime, minWaitTime) where wait time is in milliseconds.  maxWaitTime and minWaitTime are optional parameters.  The default value for minWaitTime is 400 milliseconds.  The default value for maxWaitTime is 4 seconds.
 * copy - copies into the clipboard the contents of a specified attribute or innerText of the element if an attribute is not provided. This operation is in the form copy(query, attributeName)
 
-All queries are expressed in jquery selector syntax.  At this point in time, double quotes must surround the query and single quotes most be used inside the query.  I'm hoping to improve the parsing of action expressions in future so this limitation should go away.  For more information about jquery selectors, see [JQuery Selectors](http://api.jquery.com/category/selectors/)
+All queries are expressed in jquery selector syntax.  At this point in time, double quotes must surround the query and single quotes must be used inside the query.  I'm hoping to improve the parsing of action expressions in future so this limitation should go away.  For more information about jquery selectors, see [JQuery Selectors](http://api.jquery.com/category/selectors/)
 
 ### Examples
 
