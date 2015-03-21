@@ -24,12 +24,14 @@ All queries are expressed in jquery selector syntax.  At this point in time, dou
 <table>
 <thead>
 <tr>
+<th>Description</th>
 <th>url expression</th>
 <th>keys</th>
 <th>action expression</th>
 </tr>
 <tbody>
 <tr>
+<td>Star or unstar current repository</td>
 <td>https?://github.com/.*</td>
 <td>ctrl+shift+s</td>
 <td>click("button[aria-label*='Star this repository']")</td>
