@@ -1,5 +1,7 @@
 ## Helpful Information
 
+<em>Note: this extension requires some knowledge of css/jquery selectors.</em>
+
 ### URL Expression
 
 A (JavaScript implementation of regular expression syntax) regular expression that will match against the URL of the web page you are looking at.  This provides a means to restrict the web "spaces" that the shortcut key is valid for.  An empty URL Expression will match against all websites (i.e. .* will be used).
