@@ -10,9 +10,9 @@ A (JavaScript implementation of regular expression syntax) regular expression th
 
 A key sequence is the combination of keys that must be pressed together to invoke the keyboard shortcut and therefore the Action Expression.  Keyboard shortcuts are in a form of key+another_key+yet_another_key.  For example, if you are using a PC and want to invoke a submit using the keys alt and s pressed together, you would enter alt+s as your key sequence.  Modifier keys are alt, shift, ctrl, meta (mac command key).  Try to stick to unused hotkeys in chrome and also consider avoiding key sequences used by other plugins (such as vimium).
 
-### Action Expression
+### Action
 
-An action expression consists of a set of operations that will perform the action for the key sequence.  There are currently 4 possible operations (or commands).  Operations are expressed in the form of <operation_name>(<parameter>, <parameter>...).  Multiple expressions must be delimited by a semicolon (;).  All operations are invoked only on the <em>first</em> element that matches a query in an operation.
+An action consists of a set of operations that will perform the action for the key sequence.  There are currently 4 possible operations (or commands).  Operations are expressed in the form of <operation_name>(<parameter>, <parameter>...).  Multiple expressions must be delimited by a semicolon (;).  All operations are invoked only on the <em>first</em> element that matches a query in an operation.
 
 * click - Invokes a left mouse click.  This operation is in the form click(query)
 * right-click - Invokes a right mouse click.  This operation is in the form right-click(query)
