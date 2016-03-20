@@ -26,10 +26,11 @@ Actions use some form of [jQuery Selectors](https://api.jquery.com/category/sele
 
 _General rules_
 
+```
 content-query-expression = el(query, [attributeName, regex]) or url([regex]) or selected([regex]);
 query = jQuery-selector or "current-element";
 templatedText = "{string-literal or variable-expression}";
-
+```
 
 | Name | Description | Format | Example |
 | --- | --- | --- | --- |
@@ -41,7 +42,7 @@ templatedText = "{string-literal or variable-expression}";
 | right-click | Invokes a right mouse click (contextmenu) | command = right-click(query) | right-click("#button"); |
 | touch-start | Invokes a touch start on an element | command = touch-start(query) | touch-start("#button"); |
 | set | Sets a value into an element or attribute | command = set(el(query, [attributeName]), templatedText, {content-query-expression}); | set(el(#name), "John Smith"); |
-| wait | Provides a facility to wait until a particular query resolves to an element or for a maximum period of time before giving up.  Currently, wait sleeps a period of time dictated by minWaitTime, polls the DOM for the element and sleeps again if the element is not found.  If the query does resolve to an element, wait invokes the remaining operations. This operation is in the form wait(query, maxWaitTime, minWaitTime) where wait time is in milliseconds.  maxWaitTime and minWaitTime are optional parameters.  The default value for minWaitTime is 200 milliseconds.  The default value for maxWaitTime is 2 seconds. | command = wait(query, minWaitTime?, maxWaitTime?) <br>minWaitTime = number or empty-string<br> maxWaitTime = number or empty-string |  wait("div#message:contains('Finished')", 400, 4000); <br>wait("div#message:contains('Finished'); |
+| wait | Provides a facility to wait until a particular query resolves to an element or for a maximum period of time before giving up.  Currently, wait sleeps a period of time dictated by minWaitTime, polls the DOM for the element and sleeps again if the element is not found.  If the query does resolve to an element, wait invokes the remaining operations. This operation is in the form wait(query, maxWaitTime, minWaitTime) where wait time is in milliseconds.  maxWaitTime and minWaitTime are optional parameters.  The default value for minWaitTime is 200 milliseconds.  The default value for maxWaitTime is 2 seconds. | command = wait(query, minWaitTime?, maxWaitTime?) <br>minWaitTime = number or empty-string<br> maxWaitTime = number or empty-string |  wait("div:contains('Finished')", 400, 4000); <br>wait("div:contains('Finished'); |
 
 ### Limitations
 
