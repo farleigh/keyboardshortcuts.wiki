@@ -26,13 +26,15 @@ Actions use some form of [jQuery Selectors](https://api.jquery.com/category/sele
 
 _General rules_
 
+The syntax of each command is described in my own form - which is roughly inspired by EBNF. I apologize if it doesn't make sense.
+
 ```
 content-query-expression = el(query, [attributeName, regex]) or url([regex]) or selected([regex]);
 query = jQuery-selector or "current-element";
 templatedText = "{string-literal or variable-expression}";
 ```
 
-| Name | Description | Format | Example |
+| Name | Description | Syntax | Example |
 | --- | --- | --- | --- |
 | copy | copies into the clipboard the contents of a specified attribute or innerHTML of the element if an attribute is not provided. Additionally, a regex and be provided to match a portion of the text retrieved from the element contents or attribute. You can also copy from a portion of a url or from selected text | command = copy(content-query-expression) | copy(el("#input")); <br>copy(el("#input", "value", /.*/i)); <br>copy(url(/?q=[^&])); <br>copy(selected); |
 | focus | focus on an element | command = focus(query); | focus("#searchbox"); |
