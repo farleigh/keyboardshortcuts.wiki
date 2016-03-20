@@ -34,6 +34,8 @@ query = jQuery-selector or "current-element";
 templatedText = "{string-literal or variable-expression}";
 ```
 
+_Commands_
+
 | Name | Description | Syntax | Example |
 | --- | --- | --- | --- |
 | copy | copies into the clipboard the contents of a specified attribute or innerHTML of the element if an attribute is not provided. Additionally, a regex and be provided to match a portion of the text retrieved from the element contents or attribute. You can also copy from a portion of a url or from selected text | command = copy(content-query-expression) | copy(el("#input")); <br>copy(el("#input", "value", /.*/i)); <br>copy(url(/?q=[^&])); <br>copy(selected); |
