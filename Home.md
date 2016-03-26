@@ -16,17 +16,38 @@ A key sequence is the combination of keys that must be pressed together to invok
 
 This is the human readable description or name for the shortcut. This should express what the sequence of actions associated with the shortcut does and how it can be expected to be used. This is helpful when exporting your shortcuts for others, or when you've gone away and forgotten what the shortcut was for.
 
+### Run When
+
+In some situations, you may want to run the actions for your shortcut key only when certain conditions are met in the state of page the user is on. If this field is empty, then the actions associated with the shortcut key will always execute. You can enter any expression that matches the _content-query-expression_ as defined in the description for the <em>Actions<em> field to retrieve an instance. If your _content-query-expression_ returns an empty value (e.g. '', "", undefined, null) then the actions of your shortcut key will not be run.
+
 ### Actions
 
-An action consists of a set of operations that will perform the action for the key sequence.  There are currently 4 possible operations (or commands).  Operations are expressed in the form of <operation_name>(<parameter>, <parameter>...).  Multiple expressions must be delimited by a semicolon (;).  All operations are invoked only on the <em>first</em> element that matches a query in an operation.
 
-Actions use some form of [jQuery Selectors](https://api.jquery.com/category/selectors/) to find elements within the document. Additionally, the phrase "current-element" can be substituted a selector to find the element that the mouse cursor is currently over. This doesn't work in combination with a jQuery selector. You can use the :hover pseudo-class to denote the cursor hovering a more specific type of element. You would use "current-element" to match any element. *:hover matches all elements in the document. Also note that quotes around selectors are expressed as double quotes and quotes inside selectors are expressed as single quotes.
+#### Operations
+
+An action consists of a set of operations that will perform the action for the key sequence.  Operations are expressed in the form of <operation_name>(<parameter>, <parameter>...).  Multiple operations must be delimited by a semicolon (;).  All operations are invoked only on the <em>first</em> element that matches a query in an operation.
+
+#### Queries
+
+Operations use [jQuery Selectors](https://api.jquery.com/category/selectors/) and regular expressions to find matching elements within the document. 
+
+Query expressions used to find elements that the operation acts upon or changes are generally in the form of "jQuery-selector-expression" or "current-element" (discussed below). 
+
+Query expressions used to retrieve content have the ability to retrieve content from "the innerHTML" of an element or from an element attribute. Additionally, the tool can retrieve only a portion of the innerHTML or attribute value by using regular expressions to limit the part of the content that is retrieved. These types of queries are generally in the form el("jquery-selector-to-find-element(s)", "attribute-name", /regex/flags). Only the first parameter is required.
+
+Additional features include retrieving content from the page URL (in the form url(/regex/flags)) or text the user has currently highlighted (in the form of selected(/regex/flags)). If the regular expression parameter is not provided, all content is retrieved.
+
+Finally, one difference from jQuery selectors is that quotes around the entire selector expression is expressed as double quotes and quotes inside expression are expressed as single quotes. For example, "*[data-automation-id='test']".
+
+#### Current-Element
+
+The phrase "current-element" finds the element that the mouse cursor is currently over. "current-element" does not work in combination with jQuery selector features. You can use the :hover pseudo-class to denote the cursor hovering a more specific type of element. "current-element" is used to match any element that the mouse is over. In general, *:hover matches all elements in the document. 
 
 #### Action Types
 
 _General rules_
 
-The syntax of each command is described in my own form - which is roughly inspired by EBNF. I apologize if it doesn't make sense.
+The syntax of each command is described in my own form - which is roughly inspired by EBNF. Please provide feedback if this doesn't make sense.
 
 ```
 content-query-expression = el(query, [attributeName, regex]) or url([regex]) or selected([regex]);
@@ -70,4 +91,9 @@ _Commands_
 <td>ctrl+shift+s</td>
 <td>click("button[aria-label*='Star this repository']")</td>
 </tr>
+<tr>
+<td>Open a google search in a new window/tab and place text user has selected in google's search box</td>
+<td></td>
+<td>a a</td>
+<td>go(true, "https://www.google.com?q=${0}", selected());</td>
 </table>
