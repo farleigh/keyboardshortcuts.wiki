@@ -18,7 +18,7 @@ This is the human readable description or name for the shortcut. This should exp
 
 ### Run When
 
-In some situations, you may want to run the actions for your shortcut key only when certain conditions are met in the state of page the user is on. If this field is empty, then the actions associated with the shortcut key will always execute. You can enter any expression that matches the _content-query-expression_ as defined in the description for the <em>Actions<em> field to retrieve an instance. If your _content-query-expression_ returns an empty value (e.g. '', "", undefined, null) then the actions of your shortcut key will not be run.
+In some situations, you may want to run the actions for your shortcut key only when certain conditions are met in the state of page the user is on. If this field is empty, then the actions associated with the shortcut key will always execute. You can enter any expression that matches the _content-query-expression_ as defined in the description for the <em>Actions<em> field to retrieve content. If your _content-query-expression_ returns an empty value (e.g. '', "", undefined, null) then the actions of your shortcut key will not be run. E.g. _el("#myElement")_ will retrieve the content of the element with ID myElement. You can also enclose your expression in not() in which case the expression will be negated. In this case, the actions will be run when content is not retrieved. E.g. _not(el("#myElement"))_
 
 ### Actions
 
@@ -89,11 +89,30 @@ _Commands_
 <td>Star or unstar current repository</td>
 <td>https?://github.com/.*</td>
 <td>ctrl+shift+s</td>
-<td>click("button[aria-label*='Star this repository']")</td>
+<td>click("button[aria-label*='Star this repository']");</td>
 </tr>
 <tr>
 <td>Open a google search in a new window/tab and place text user has selected in google's search box</td>
 <td></td>
 <td>a a</td>
 <td>go(true, "https://www.google.com?q=${0}", selected());</td>
+</tr>
+<tr>
+<td>Copy the contents of the current element (that user is hovering over)</td>
+<td></td>
+<td>alt+c</td>
+<td>copy(el("current-element"));</td>
+</tr>
+<tr>
+<td>Hide the current element (that user is hovering over)</td>
+<td></td>
+<td>alt+c</td>
+<td>hide("current-element");</td>
+</tr>
+<tr>
+<td>Set the contents of the current element (that user is hovering over) to be the page URL.</td>
+<td></td>
+<td>alt+s</td>
+<td>set(el("current-element"), "My url ${0}", url());</td>
+</tr>
 </table>
