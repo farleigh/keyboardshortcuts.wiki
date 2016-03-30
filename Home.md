@@ -18,7 +18,7 @@ This is the human readable description or name for the shortcut. This should exp
 
 ### Run When
 
-In some situations, you may want to run the actions for your shortcut key only when certain conditions are met in the state of page the user is on. If this field is empty, then the actions associated with the shortcut key will always execute. You can enter any expression that matches the _content-query-expression_ as defined in the description for the <em>Actions<em> field to retrieve content. If your _content-query-expression_ returns an empty value (e.g. '', "", undefined, null) then the actions of your shortcut key will not be run. E.g. _el("#myElement")_ will retrieve the content of the element with ID myElement. You can also enclose your expression in not() in which case the expression will be negated. In this case, the actions will be run when content is not retrieved. E.g. _not(el("#myElement"))_
+In some situations, you may want to run the actions for your shortcut key only when certain conditions are met in the state of page the user is on. If this field is empty, then the actions associated with the shortcut key will always execute. You can enter any expression that matches the *content-query-expression* as defined in the description for the **Actions** field to retrieve content. If your *content-query-expression* returns an empty value (e.g. '', "", undefined, null) then the actions of your shortcut key will not be run. E.g. *el("#myElement")* will retrieve the content of the element with ID myElement. You can also enclose your expression in not() in which case the expression will be negated. In this case, the actions will be run when content is not retrieved. E.g. *not(el("#myElement"))*
 
 ### Actions
 
