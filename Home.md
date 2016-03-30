@@ -1,6 +1,6 @@
 ## Helpful Information
 
-<em>Note: this extension requires some knowledge of css/jquery selectors.</em>
+**Note: this extension requires some knowledge of css/jquery selectors and regular expressions.**
 
 Each Shortcut has the following fields that can be defined.
 
