@@ -1,4 +1,6 @@
-# KeyboardShortcuts
+# KeyboardShortcuts Chrome Extension
+
+[Available on the Chrome Store](https://chrome.google.com/webstore/detail/keyboardshortcuts/oiigclempgcopbccpbibeembdmbenpce)
 
 ## Introduction
 
