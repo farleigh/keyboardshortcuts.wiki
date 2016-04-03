@@ -1,53 +1,58 @@
+# KeyboardShortcuts
+
+## Introduction
+
+The KeyboardShortcuts Chrome extension gives you the ability to add your own keyboard shortcuts (hotkeys) to any website. You can limit a keyboard shortcut to listen to pages from a targeted domain (See URL Expression) and execute when a page is in a particular state (See Run When) or enable the shortcut to be applied to all pages you visit. Each keyboard shortcut can execute one or more operations defined by you, the user. You can define operations such as click, touch, focus, copy to clipboard, go to a url, hide elements on the page, and set content or attribute values for elements on the page. Each operation can retrieve information from the page.
+
 ## Helpful Information
 
-**Note: this extension requires some knowledge of css/jquery selectors and regular expressions.**
-
-Each Shortcut has the following fields that can be defined.
+Each Keyboard Shortcut has the following fields that can be defined.
 
 ### URL Expression
 
-A (JavaScript implementation of regular expression syntax) regular expression that will match against the URL of the web page you are looking at.  This provides a means to restrict the web "spaces" that the shortcut key is valid for.  An empty URL Expression will match against all websites (i.e. .* will be used).
+A regular expression that will match against the URL of the web page you are looking at.  This provides a means to restrict the web "spaces" that the shortcut key is valid for.  An empty URL Expression will match against all websites. The regular expression syntax is based on the JavaScript implementation of regular expressions.
 
 ### Key Sequence
 
-A key sequence is the combination of keys that must be pressed together to invoke the keyboard shortcut and therefore the Action Expression.  Keyboard shortcuts are in a form of key+another_key+yet_another_key.  For example, if you are using a PC and want to invoke a submit using the keys alt and s pressed together, you would enter alt+s as your key sequence.  Modifier keys are alt, shift, ctrl, meta (mac command key).  Try to stick to unused hotkeys in chrome and also consider avoiding key sequences used by other plugins that you have installed (such as vimium).
+The key sequence is the combination of keys that must be pressed together or in sequence to invoke the keyboard shortcut and therefore the Action Expression.  Keyboard shortcuts are in a form of key+another_key+yet_another_key for keys pressed together (e.g. alt+s, command+s) or key yet_another_key (e.g. v v) for keys pressed in sequence (one after another). For example, if you are using a PC and want to invoke a submit using the keys alt and s pressed together, you would enter alt+s as your key.  Modifier keys are alt (option), shift, ctrl, and meta (alias command).  Try to stick to unused hotkeys in Chrome and also consider avoiding key sequences used by other plugins that you have installed. 
 
 ### Description
 
-This is the human readable description or name for the shortcut. This should express what the sequence of actions associated with the shortcut does and how it can be expected to be used. This is helpful when exporting your shortcuts for others, or when you've gone away and forgotten what the shortcut was for.
+This is the human readable description or name for the keyboard shortcut. This should express what the actions associated with your shortcut do and how it can be expected to be used. This is helpful when exporting your shortcuts for others.
 
 ### Run When
 
-In some situations, you may want to run the actions for your shortcut key only when certain conditions are met in the state of page the user is on. If this field is empty, then the actions associated with the shortcut key will always execute. You can enter any expression that matches the *content-query-expression* as defined in the description for the **Actions** field to retrieve content. If your *content-query-expression* returns an empty value (e.g. '', "", undefined, null) then the actions of your shortcut key will not be run. E.g. *el("#myElement")* will retrieve the content of the element with ID myElement. You can also enclose your expression in not() in which case the expression will be negated. In this case, the actions will be run when content is not retrieved. E.g. *not(el("#myElement"))*
+In some situations, you may want to run the actions for your shortcut key only when certain conditions are met in the state of page the user is on. If this field is empty, then the actions associated with the shortcut key will always execute. You can enter any expression that matches the *content-query-expression* as defined in the description for the **Actions** field to retrieve content. If your *content-query-expression* returns an empty value (e.g. '', "", undefined, null) then the actions of your shortcut key will not be run. E.g. *el("#myElement")* will retrieve the content of the element with ID myElement. You can also enclose the *content-query-expression* expression in not() for Run When. In this  case the expression will be negate and the actions will be run when content is not retrieved. E.g. *not(el("#myElement"))*
 
 ### Actions
 
-
 #### Operations
 
-An action consists of a set of operations that will perform the action for the key sequence.  Operations are expressed in the form of <operation_name>(<parameter>, <parameter>...).  Multiple operations must be delimited by a semicolon (;).  All operations are invoked only on the <em>first</em> element that matches a query in an operation.
+An action consists of a set of operations that will perform the action for the keyboard shortcut.  Operations are expressed in the form of <operation_name>(<parameter>, <parameter>...).  Multiple operations must be delimited by a semicolon (;).  All operations are invoked only on the <em>first</em> element that matches a query in an operation.
 
-#### Queries
+#### Query Expressions
 
-Operations use [jQuery Selectors](https://api.jquery.com/category/selectors/) and regular expressions to find matching elements within the document. 
+Operations use a variation of [jQuery Selectors](https://api.jquery.com/category/selectors/) and regular expressions to find matching elements within the document. The main difference from jQuery selectors is that quotes around the entire selector expression is expressed as double quotes and quotes inside expression are expressed as single quotes. For example, "*[data-automation-id='test']". All regular expression syntax is based on the JavaScript implementation of regular expressions.
 
-Query expressions used to find elements that the operation acts upon or changes are generally in the form of "jQuery-selector-expression" or "current-element" (discussed below). 
+There are two types of queries used by operations:
 
-Query expressions used to retrieve content have the ability to retrieve content from "the innerHTML" of an element or from an element attribute. Additionally, the tool can retrieve only a portion of the innerHTML or attribute value by using regular expressions to limit the part of the content that is retrieved. These types of queries are generally in the form el("jquery-selector-to-find-element(s)", "attribute-name", /regex/flags). Only the first parameter is required.
+##### Queries to Find Elements
+Query expressions used to find elements that the operation acts upon or changes are generally in the form of "jQuery-selector-expression" or "current-element".
 
-Additional features include retrieving content from the page URL (in the form url(/regex/flags)) or text the user has currently highlighted (in the form of selected(/regex/flags)). If the regular expression parameter is not provided, all content is retrieved.
+###### Current-Element
 
-Finally, one difference from jQuery selectors is that quotes around the entire selector expression is expressed as double quotes and quotes inside expression are expressed as single quotes. For example, "*[data-automation-id='test']".
+The phrase "current-element" finds the element that the mouse cursor is currently over. "current-element" does not work in combination with jQuery selector features. You can use the :hover pseudo-class to denote the cursor hovering a more specific type of element. "current-element" is used to match any element that the mouse is over (*:hover matches all elements in the document). 
 
-#### Current-Element
+##### Queries to Get Element Content
+Query expressions used to retrieve content have the ability to retrieve content from "the innerHTML" of an element or from an element attribute. Additionally, the tool can retrieve only a portion of the innerHTML or attribute value by using a regular expression to limit the part of the content that is retrieved. These types of queries are generally in the form el("jquery-selector-to-find-element(s)", "attribute-name", /regex/flags). Only the first parameter is required. The second parameter can be left out for regex matches on the element's content.
 
-The phrase "current-element" finds the element that the mouse cursor is currently over. "current-element" does not work in combination with jQuery selector features. You can use the :hover pseudo-class to denote the cursor hovering a more specific type of element. "current-element" is used to match any element that the mouse is over. In general, *:hover matches all elements in the document. 
+Additional features include retrieving content from the page URL (in the form *url(/regex/flags)*) or text the user has currently highlighted (in the form *selected(/regex/flags)*). If the regular expression parameter is not provided, all content is retrieved.
 
 #### Action Types
 
 _General rules_
 
-The syntax of each command is described in my own form - which is roughly inspired by EBNF. Please provide feedback if this doesn't make sense.
+The syntax of each command is described in my own form - which is roughly inspired by EBNF. Please provide feedback if this form doesn't make sense.
 
 ```
 content-query-expression = el(query, [attributeName, regex]) or url([regex]) or selected([regex]);
