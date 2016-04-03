@@ -41,7 +41,7 @@ Query expressions used to find elements that the operation acts upon or changes 
 
 ###### Current-Element
 
-The phrase "current-element" finds the element that the mouse cursor is currently over. "current-element" does not work in combination with jQuery selector features. You can use the :hover pseudo-class to denote the cursor hovering a more specific type of element. "current-element" is used to match any element that the mouse is over (*:hover matches all elements in the document). 
+The phrase "current-element" finds the element that the mouse cursor is currently over. "current-element" does not work in combination with jQuery selector features. You can use the :hover pseudo-class to denote the cursor hovering a more specific type of element. "current-element" is used to match any element that the mouse is over (*:hover matches the current element and all ancestor elements). 
 
 ##### Queries to Get Element Content
 Query expressions used to retrieve content have the ability to retrieve content from "the innerHTML" of an element or from an element attribute. Additionally, the tool can retrieve only a portion of the innerHTML or attribute value by using a regular expression to limit the part of the content that is retrieved. These types of queries are generally in the form el("jquery-selector-to-find-element(s)", "attribute-name", /regex/flags). Only the first parameter is required. The second parameter can be left out for regex matches on the element's content.
