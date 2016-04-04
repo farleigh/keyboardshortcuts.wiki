@@ -6,6 +6,9 @@
 
 The KeyboardShortcuts Chrome extension gives you the ability to add your own keyboard shortcuts (hotkeys) to any website. You can limit a keyboard shortcut to listen to pages from a targeted domain (See URL Expression) and execute when a page is in a particular state (See Run When) or enable the shortcut to be applied to all pages you visit. Each keyboard shortcut can execute one or more operations defined by you, the user. You can define operations such as click, touch, focus, copy to clipboard, go to a url, hide elements on the page, and set content or attribute values for elements on the page. Each operation can retrieve information from the page.
 
+[Video demonstration](https://youtu.be/iJ31RtK74Sc)
+
+
 ## Helpful Information
 
 Each Keyboard Shortcut has the following fields that can be defined.
